@@ -1,1 +1,1 @@
-echo "sdk_sha=168af37e64e979539afaaaaa56f0b0f63bdf5000" >> $GITHUB_ENV
+echo "sdk_sha=6199cbc33c0c3833cf190ce9ee4f3474c8c20e5d" >> $GITHUB_ENV
