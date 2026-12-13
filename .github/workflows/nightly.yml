@@ -36,7 +36,7 @@ jobs:
       env:
         NBM_SIGN_PASS: ${{ secrets.NBM_SIGN_PASS }}
       # For Stable, use set-spec-version
-      run: ant -Dstorepass=\"$NBM_SIGN_PASS\" -Dcatalog.base.url=https://github.com/jMonkeyEngine/sdk-update-center/releases/download/nightly_${{ github.run_number }} set-impl-version suite.nbms unset-impl-version
+      run: ant -Dstorepass="$NBM_SIGN_PASS" -Dcatalog.base.url=https://github.com/jMonkeyEngine/sdk-update-center/releases/download/nightly_${{ github.run_number }} set-impl-version suite.nbms unset-impl-version
 
     - name: Upload nbms
       uses: softprops/action-gh-release@v1
@@ -44,7 +44,7 @@ jobs:
         files: build/updates/*.nbm
         body: Nightlies built from commit [${{ env.sdk_sha }}](https://github.com/jMonkeyEngine/sdk/commit/${{ env.sdk_sha }})
         tag_name: nightly_${{ github.run_number }}
-        name: \"Master Nightlies #${{ github.run_number }}\"
+        name: "Master Nightlies #${{ github.run_number }}"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -59,8 +59,8 @@ jobs:
       working-directory: xml
 
     - name: Overwrite the updates.xml
-      # \\cp to prevent an alias to cp -i (interactive)
-      run: \\cp -rf build/updates/updates.xml xml/updates.xml
+      # \cp to prevent an alias to cp -i (interactive)
+      run: \cp -rf build/updates/updates.xml xml/updates.xml
 
     - name: Commit the updates.xml
       working-directory: ./xml
