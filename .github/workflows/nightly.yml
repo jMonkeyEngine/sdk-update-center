@@ -64,4 +64,4 @@ jobs:
 
     - name: Commit the updates.xml
       working-directory: ./xml
-      run: git add updates.xml && git commit -m \"Updating the nightlies to https://github.com/jMonkeyEngine/sdk/commit/${{ env.sdk_sha }}\" && git push
+      run: git add updates.xml && git commit -m "Updating the nightlies to https://github.com/jMonkeyEngine/sdk/commit/${{ env.sdk_sha }}" && git push
